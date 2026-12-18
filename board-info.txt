@@ -1,1 +1,4 @@
-require version-trustzone=XF.5.1-654142-4|XF.5.1-01015-1
+# No stock firmware (TrustZone) version is required to install the ROM.
+# Keep the empty line below: the build pipes this file through grep -v, which
+# fails on a file without any non-comment line.
+

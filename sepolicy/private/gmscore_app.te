@@ -1,0 +1,5 @@
+# Play Services probes Perfetto (traced producer socket) and the adb properties.
+# Stock A11 policy grants neither; granting it would only let GMS trace into
+# the system traced, so keep the policy as is and silence the log noise.
+dontaudit gmscore_app traced_producer_socket:sock_file write;
+dontaudit gmscore_app { adbd_prop system_adbd_prop }:file { read open getattr map };

@@ -11,6 +11,9 @@ LOCAL_PATH := $(call my-dir)
 # device management, CBRS, Pixel modem config, Pixel crash detection / Now
 # Playing / diagnostics / retail demo). On this
 # tablet they cannot work but still take space and, for some, run in the background.
+# Also removed: Android Auto, Pixel Buds companion, Pixel Migrate, Android Device Policy,
+# Google telemetry, Sound Amplifier, Live Transcribe, print recommendations and the
+# Pixel-only adaptive charging adapter (it logged "GoogleBatteryService not found").
 # Overriding removes them from the product without editing the GApps package list.
 include $(CLEAR_VARS)
 LOCAL_MODULE := RemovePackages
@@ -20,22 +23,31 @@ LOCAL_SRC_FILES := /dev/null
 LOCAL_UNINSTALLABLE_MODULE := true
 LOCAL_OVERRIDES_MODULES := \
     AmbientSensePrebuilt \
+    AndroidAutoStubPrebuilt \
+    AndroidMigratePrebuilt \
     AppDirectedSMSService \
     CarrierWifi \
     CbrsNetworkMonitor \
     ConnMO \
     DCMO \
     DMService \
+    DevicePolicyPrebuilt \
     DiagnosticsToolPrebuilt \
+    MaestroPrebuilt \
     MyVerizonServices \
     NovaBugreportWrapper \
     OBDM_Permissions \
+    PrebuiltGoogleTelemetryTvp \
     RilConfigService \
     SafetyHubPrebuilt \
     Showcase \
+    ScribePrebuilt \
+    SoundAmplifierPrebuilt \
     SprintDM \
     SprintHM \
+    TurboAdapter \
     Tycho \
+    GooglePrintRecommendationService \
     USCCDM \
     VZWAPNLib \
     WfcActivation \
