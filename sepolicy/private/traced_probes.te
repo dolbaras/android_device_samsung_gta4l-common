@@ -1,0 +1,4 @@
+# traced_probes reads the "format" file of every ftrace event at start; on a
+# user build only the events it may use are labeled debugfs_tracing, the rest
+# stay debugfs_tracing_debug. The reads of the others are expected to fail.
+dontaudit traced_probes debugfs_tracing_debug:file read;
